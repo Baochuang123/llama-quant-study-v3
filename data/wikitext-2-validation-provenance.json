@@ -1,0 +1,13 @@
+{
+  "dataset": "Salesforce/wikitext",
+  "subset": "wikitext-2-raw-v1",
+  "split": "validation",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "parquet_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+  "joined_utf8_sha256": "b44fb967f92b525731216a507d1fbc44b97446b7ef0a2b4d1a893f81f1bbc29e",
+  "token_ids_int64_le_sha256": "12e9d07cba783212d60bd08f939ef65d54bdb8e150dacd55c3d43ad3e850e13b",
+  "rows": 3760,
+  "tokens": 252852,
+  "blocks": 123,
+  "predicted_tokens": 251781
+}
