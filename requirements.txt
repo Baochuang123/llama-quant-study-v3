@@ -1,0 +1,7 @@
+# Evaluation environment on ORCD (CUDA 13.0 build of PyTorch)
+torch==2.12.0
+transformers==5.10.2
+accelerate==1.13.0
+datasets==4.8.5
+filelock==3.29.1
+safetensors==0.7.0
