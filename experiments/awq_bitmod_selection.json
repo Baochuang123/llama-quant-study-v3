@@ -1,0 +1,15 @@
+{
+  "strategy": "retuned",
+  "selection_metric": "lowest WikiText-2 raw validation PPL on E4c; ties use frozen",
+  "validation_token_sha256": "12e9d07cba783212d60bd08f939ef65d54bdb8e150dacd55c3d43ad3e850e13b",
+  "candidates": {
+    "retuned": {
+      "validation_ppl": 7.101970085228673,
+      "result": "runs/E4c/retuned/20261124T203439Z-jw0kjfco/result.json"
+    },
+    "frozen": {
+      "validation_ppl": 7.153315605241627,
+      "result": "runs/E4c/frozen/20261124T202637Z-bxpvkhv9/result.json"
+    }
+  }
+}
