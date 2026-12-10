@@ -50,31 +50,6 @@ git clone https://github.com/mit-han-lab/llm-awq.git third_party/llm-awq
 git -C third_party/llm-awq checkout --detach d6e797a42b9ef7778de8ee2352116e0f48a78d61
 ```
 
-## Run on MIT ORCD
-
-Use two Python 3.10 environments. In `llm_quant`, install the evaluation dependencies with `python -m pip install -r requirements.txt`. Slurm uses this environment with Transformers 5.10.2 for evaluation and `llm_awq` with Transformers 4.46.0 for the pinned official AWQ code. Set `AWQ_PYTHON` to specify the AWQ interpreter. [Evaluation requirements](requirements.txt)
-
-Submit jobs from the login node using the IDs in the main table. Each job requests one NVIDIA L40S. On a fresh checkout, run E4 to generate the AWQ search results for the smoothed model, then run E5 to produce the BitMoD weights. Once E5 finishes, E6 and E7 can run in parallel. By default, E5–E7 evaluate the full WikiText-2 validation and test splits.
-
-```bash
-cd ~/projects/llama-quant-study-v3
-sbatch slurm/run.sbatch E0
-sbatch slurm/run.sbatch E1
-sbatch slurm/run.sbatch E2
-sbatch slurm/run.sbatch E3
-e4=$(sbatch --parsable slurm/run.sbatch E4)
-e5=$(sbatch --parsable --dependency="afterok:${e4}" slurm/run.sbatch E5)
-sbatch --dependency="afterok:${e5}" slurm/run.sbatch E6
-sbatch --dependency="afterok:${e5}" slurm/run.sbatch E7
-```
-
-Pass `--show-config` to a Python entry point to inspect its configuration. Use the `legacy:` prefix to select historical configurations by their original IDs. For example, `legacy:E3` runs official AWQ with direct KV4, while the current E3 runs RTN with paired smoothing. The same prefix works for IDs with letter suffixes, such as `legacy:E3b`.
-
-```bash
-python experiments/run07_paired_bitmod_fp8.py --show-config
-sbatch slurm/run.sbatch legacy:E3
-```
-
 ## Code and data
 
 | Path | Purpose |
